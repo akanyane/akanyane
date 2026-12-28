@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://akanyane.dev/</loc></url>
+  <url><loc>https://akanyane.dev/projects</loc></url>
+  <url><loc>https://akanyane.dev/tools</loc></url>
+  <url><loc>https://akanyane.dev/cheatsheets</loc></url>
+  <url><loc>https://akanyane.dev/guides</loc></url>
+  <url><loc>https://akanyane.dev/guides/nginx-server-with-https</loc></url>
+  <url><loc>https://akanyane.dev/guides/running-apps-with-pm2</loc></url>
+  <url><loc>https://akanyane.dev/about</loc></url>
+</urlset>

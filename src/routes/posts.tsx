@@ -1,18 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { posts } from "@/lib/content";
+import { usePageTitle } from "@/lib/page-title";
 
 export const Route = createFileRoute("/posts")({ component: Posts });
 
 function Posts() {
+	usePageTitle("Posts");
+
 	return (
 		<div>
-			<div className="mb-[14px] font-mono text-[13px] text-primary">
+			<div className="mb-[14px] font-mono text-[13px] text-brand">
 				$ cat posts/*.md
 			</div>
 			<h1 className="mb-11 font-mono text-[32px] font-bold text-foreground">
 				Posts
 			</h1>
+			{posts.length === 0 && (
+				<p className="text-sm text-muted-foreground">Nothing published yet.</p>
+			)}
 			<div className="flex flex-col border-t border-border">
 				{posts.map((post) => (
 					<div
@@ -30,7 +36,7 @@ function Posts() {
 						</p>
 						<div className="flex gap-2">
 							{post.tags.map((tag) => (
-								<span key={tag} className="font-mono text-[11px] text-primary">
+								<span key={tag} className="font-mono text-[11px] text-brand">
 									{tag}
 								</span>
 							))}

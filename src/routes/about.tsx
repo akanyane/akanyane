@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { usePageTitle } from "@/lib/page-title";
 
 export const Route = createFileRoute("/about")({ component: About });
 
@@ -9,9 +10,11 @@ const contactLinks = [
 ];
 
 function About() {
+	usePageTitle("About");
+
 	return (
 		<div>
-			<div className="mb-[14px] font-mono text-[13px] text-primary">
+			<div className="mb-[14px] font-mono text-[13px] text-brand">
 				$ cat about.md
 			</div>
 			<h1 className="mb-7 font-mono text-[32px] font-bold text-foreground">
@@ -34,7 +37,7 @@ function About() {
 					<a
 						key={link.label}
 						href={link.href}
-						className="font-mono text-sm text-primary hover:underline"
+						className="font-mono text-sm text-brand hover:underline"
 					>
 						{link.label}
 					</a>

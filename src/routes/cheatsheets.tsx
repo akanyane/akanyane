@@ -3,12 +3,15 @@ import { Check, Copy, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { CheatsheetTab } from "@/lib/content";
 import { cheatsheets, cheatsheetTabs } from "@/lib/content";
+import { usePageTitle } from "@/lib/page-title";
 
 export const Route = createFileRoute("/cheatsheets")({
 	component: Cheatsheets,
 });
 
 function Cheatsheets() {
+	usePageTitle("Cheat Sheets");
+
 	const [activeTab, setActiveTab] = useState<CheatsheetTab>(cheatsheetTabs[0]);
 	const [query, setQuery] = useState("");
 	const [copied, setCopied] = useState<string | null>(null);
@@ -35,7 +38,7 @@ function Cheatsheets() {
 
 	return (
 		<div>
-			<div className="mb-[14px] font-mono text-[13px] text-primary">
+			<div className="mb-[14px] font-mono text-[13px] text-brand">
 				$ man cheatsheets
 			</div>
 			<h1 className="mb-8 font-mono text-[32px] font-bold text-foreground">
@@ -81,7 +84,7 @@ function Cheatsheets() {
 							className="flex items-center justify-between gap-4 border-b border-border px-4 py-4 last:border-b-0 sm:px-[26px]"
 						>
 							<div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-5">
-								<code className="whitespace-nowrap font-mono text-sm text-primary">
+								<code className="whitespace-nowrap font-mono text-sm text-brand">
 									{entry.command}
 								</code>
 								<span className="text-[13px] text-muted-foreground">
@@ -95,7 +98,7 @@ function Cheatsheets() {
 								className="shrink-0 cursor-pointer text-muted-foreground transition-colors hover:text-foreground"
 							>
 								{copied === entry.command ? (
-									<Check size={15} className="text-primary" />
+									<Check size={15} className="text-brand" />
 								) : (
 									<Copy size={15} />
 								)}
