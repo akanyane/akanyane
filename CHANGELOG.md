@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/akanyane/akanyane/compare/akanyane-v0.8.0...akanyane-v0.9.0) (2026-12-28)
+
+
+### Features
+
+* write posts and guides in Markdown ([#19](https://github.com/akanyane/akanyane/issues/19)) ([5c06306](https://github.com/akanyane/akanyane/commit/5c063069e457612ead8612c72c0a91c1479de756))
+
 ## [0.8.0](https://github.com/akanyane/akanyane/compare/akanyane-v0.7.1...akanyane-v0.8.0) (2026-12-28)
 
 
