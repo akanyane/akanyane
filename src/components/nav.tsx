@@ -3,7 +3,7 @@ import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { posts } from "@/lib/content";
+import { posts } from "@/lib/articles";
 
 const navItems = [
 	{ to: "/projects", label: "projects" },

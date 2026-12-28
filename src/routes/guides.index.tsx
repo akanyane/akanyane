@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { guides } from "@/lib/content";
+import { guides } from "@/lib/articles";
 import { usePageTitle } from "@/lib/page-title";
 
 export const Route = createFileRoute("/guides/")({ component: Guides });

@@ -13,11 +13,12 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CheatsheetsRouteImport } from './routes/cheatsheets'
 import { Route as GuidesRouteImport } from './routes/guides'
-import { Route as PostsRouteImport } from './routes/posts'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as GuidesIndexRouteImport } from './routes/guides.index'
 import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
+import { Route as PostsIndexRouteImport } from './routes/posts.index'
+import { Route as PostsSlugRouteImport } from './routes/posts.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -37,11 +38,6 @@ const CheatsheetsRoute = CheatsheetsRouteImport.update({
 const GuidesRoute = GuidesRouteImport.update({
   id: '/guides',
   path: '/guides',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PostsRoute = PostsRouteImport.update({
-  id: '/posts',
-  path: '/posts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsRoute = ProjectsRouteImport.update({
@@ -64,27 +60,39 @@ const GuidesSlugRoute = GuidesSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => GuidesRoute,
 } as any)
+const PostsIndexRoute = PostsIndexRouteImport.update({
+  id: '/posts/',
+  path: '/posts/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PostsSlugRoute = PostsSlugRouteImport.update({
+  id: '/posts/$slug',
+  path: '/posts/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/cheatsheets': typeof CheatsheetsRoute
   '/guides': typeof GuidesRouteWithChildren
-  '/posts': typeof PostsRoute
   '/projects': typeof ProjectsRoute
   '/tools': typeof ToolsRoute
   '/guides/$slug': typeof GuidesSlugRoute
+  '/posts/$slug': typeof PostsSlugRoute
   '/guides/': typeof GuidesIndexRoute
+  '/posts/': typeof PostsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/cheatsheets': typeof CheatsheetsRoute
-  '/posts': typeof PostsRoute
   '/projects': typeof ProjectsRoute
   '/tools': typeof ToolsRoute
   '/guides/$slug': typeof GuidesSlugRoute
+  '/posts/$slug': typeof PostsSlugRoute
   '/guides': typeof GuidesIndexRoute
+  '/posts': typeof PostsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -92,11 +100,12 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/cheatsheets': typeof CheatsheetsRoute
   '/guides': typeof GuidesRouteWithChildren
-  '/posts': typeof PostsRoute
   '/projects': typeof ProjectsRoute
   '/tools': typeof ToolsRoute
   '/guides/$slug': typeof GuidesSlugRoute
+  '/posts/$slug': typeof PostsSlugRoute
   '/guides/': typeof GuidesIndexRoute
+  '/posts/': typeof PostsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -105,32 +114,35 @@ export interface FileRouteTypes {
     | '/about'
     | '/cheatsheets'
     | '/guides'
-    | '/posts'
     | '/projects'
     | '/tools'
     | '/guides/$slug'
+    | '/posts/$slug'
     | '/guides/'
+    | '/posts/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/cheatsheets'
-    | '/posts'
     | '/projects'
     | '/tools'
     | '/guides/$slug'
+    | '/posts/$slug'
     | '/guides'
+    | '/posts'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/cheatsheets'
     | '/guides'
-    | '/posts'
     | '/projects'
     | '/tools'
     | '/guides/$slug'
+    | '/posts/$slug'
     | '/guides/'
+    | '/posts/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -138,9 +150,10 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   CheatsheetsRoute: typeof CheatsheetsRoute
   GuidesRoute: typeof GuidesRouteWithChildren
-  PostsRoute: typeof PostsRoute
   ProjectsRoute: typeof ProjectsRoute
   ToolsRoute: typeof ToolsRoute
+  PostsSlugRoute: typeof PostsSlugRoute
+  PostsIndexRoute: typeof PostsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -173,13 +186,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuidesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/posts': {
-      id: '/posts'
-      path: '/posts'
-      fullPath: '/posts'
-      preLoaderRoute: typeof PostsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/projects': {
       id: '/projects'
       path: '/projects'
@@ -208,6 +214,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuidesSlugRouteImport
       parentRoute: typeof GuidesRoute
     }
+    '/posts/': {
+      id: '/posts/'
+      path: '/posts'
+      fullPath: '/posts/'
+      preLoaderRoute: typeof PostsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/posts/$slug': {
+      id: '/posts/$slug'
+      path: '/posts/$slug'
+      fullPath: '/posts/$slug'
+      preLoaderRoute: typeof PostsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -229,9 +249,10 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   CheatsheetsRoute: CheatsheetsRoute,
   GuidesRoute: GuidesRouteWithChildren,
-  PostsRoute: PostsRoute,
   ProjectsRoute: ProjectsRoute,
   ToolsRoute: ToolsRoute,
+  PostsSlugRoute: PostsSlugRoute,
+  PostsIndexRoute: PostsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
