@@ -20,7 +20,7 @@ export function Footer() {
 							key={link.label}
 							href={link.href}
 							aria-label={link.label}
-							className="text-muted-foreground transition-colors hover:text-primary"
+							className="text-muted-foreground transition-colors hover:text-brand"
 						>
 							<link.icon size={16} />
 						</a>

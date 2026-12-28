@@ -3,11 +3,12 @@ import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { posts } from "@/lib/content";
 
 const navItems = [
 	{ to: "/projects", label: "projects" },
 	{ to: "/tools", label: "tools" },
-	{ to: "/posts", label: "posts" },
+	...(posts.length > 0 ? [{ to: "/posts", label: "posts" } as const] : []),
 	{ to: "/cheatsheets", label: "cheatsheets" },
 	{ to: "/guides", label: "guides" },
 	{ to: "/about", label: "about" },
@@ -26,7 +27,7 @@ export function Nav() {
 				>
 					<Logo className="text-primary" />
 					<span className="font-mono text-base font-bold tracking-tight text-foreground">
-						akanyane<span className="text-primary">.dev</span>
+						akanyane<span className="text-brand">.dev</span>
 					</span>
 				</Link>
 
@@ -37,7 +38,7 @@ export function Nav() {
 							to={item.to}
 							className="border-b-2 border-transparent pb-[3px] font-mono text-[13px] text-muted-foreground transition-colors hover:text-foreground"
 							activeProps={{
-								className: "border-primary text-primary hover:text-primary",
+								className: "border-primary text-brand hover:text-brand",
 							}}
 						>
 							{item.label}
@@ -67,7 +68,7 @@ export function Nav() {
 							to={item.to}
 							onClick={() => setOpen(false)}
 							className="rounded-[8px] px-2 py-3 font-mono text-sm text-muted-foreground"
-							activeProps={{ className: "text-primary" }}
+							activeProps={{ className: "text-brand" }}
 						>
 							{item.label}
 						</Link>

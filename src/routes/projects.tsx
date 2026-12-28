@@ -3,13 +3,16 @@ import { ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "@/components/icons";
 import type { Project } from "@/lib/content";
 import { projects } from "@/lib/content";
+import { usePageTitle } from "@/lib/page-title";
 
 export const Route = createFileRoute("/projects")({ component: Projects });
 
 function Projects() {
+	usePageTitle("Projects");
+
 	return (
 		<div>
-			<div className="mb-[14px] font-mono text-[13px] text-primary">
+			<div className="mb-[14px] font-mono text-[13px] text-brand">
 				$ ls projects/
 			</div>
 			<h1 className="mb-11 font-mono text-[32px] font-bold text-foreground">
@@ -57,27 +60,23 @@ function Projects() {
 }
 
 function ProjectLinks({ project }: { project: Project }) {
-	if (!project.href && !project.homepage) return null;
-
 	return (
 		<div className="mt-auto flex gap-4 border-t border-border pt-[14px]">
-			{project.href ? (
-				<a
-					href={project.href}
-					target="_blank"
-					rel="noopener noreferrer"
-					className="inline-flex items-center gap-[6px] font-mono text-[12px] text-muted-foreground transition-colors hover:text-primary"
-				>
-					<GithubIcon size={13} />
-					code
-				</a>
-			) : null}
+			<a
+				href={project.href}
+				target="_blank"
+				rel="noopener noreferrer"
+				className="inline-flex items-center gap-[6px] font-mono text-[12px] text-muted-foreground transition-colors hover:text-brand"
+			>
+				<GithubIcon size={13} />
+				code
+			</a>
 			{project.homepage ? (
 				<a
 					href={project.homepage}
 					target="_blank"
 					rel="noopener noreferrer"
-					className="inline-flex items-center gap-[6px] font-mono text-[12px] text-muted-foreground transition-colors hover:text-primary"
+					className="inline-flex items-center gap-[6px] font-mono text-[12px] text-muted-foreground transition-colors hover:text-brand"
 				>
 					<ArrowUpRight size={13} />
 					live

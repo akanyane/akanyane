@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import type { GuideBlock } from "@/lib/content";
 import { guides } from "@/lib/content";
+import { usePageTitle } from "@/lib/page-title";
 
 export const Route = createFileRoute("/guides/$slug")({
 	loader: ({ params }) => {
@@ -13,17 +14,18 @@ export const Route = createFileRoute("/guides/$slug")({
 
 function GuideDetail() {
 	const guide = Route.useLoaderData();
+	usePageTitle(guide.title);
 
 	return (
 		<div>
 			<Link
 				to="/guides"
-				className="mb-[14px] inline-block font-mono text-[13px] text-primary"
+				className="mb-[14px] inline-block font-mono text-[13px] text-brand"
 			>
 				$ cd ../guides
 			</Link>
 			<div className="mb-[14px] flex gap-[10px]">
-				<span className="rounded-[5px] border border-primary px-[9px] py-[3px] font-mono text-[11px] text-primary uppercase">
+				<span className="rounded-[5px] border border-primary px-[9px] py-[3px] font-mono text-[11px] text-brand uppercase">
 					{guide.difficulty}
 				</span>
 				<span className="font-mono text-[11px] text-muted-foreground">
@@ -84,7 +86,7 @@ function GuideBlockView({ block }: { block: GuideBlock }) {
 				<Link
 					to="/guides/$slug"
 					params={{ slug: block.slug }}
-					className="flex items-center gap-2 font-mono text-[13px] text-primary underline-offset-4 hover:underline"
+					className="flex items-center gap-2 font-mono text-[13px] text-brand underline-offset-4 hover:underline"
 				>
 					<span aria-hidden="true">→</span>
 					{block.text}
@@ -107,7 +109,7 @@ function GuideBlockView({ block }: { block: GuideBlock }) {
 						</div>
 					) : null}
 					<pre className="overflow-x-auto px-4 py-[14px]">
-						<code className="font-mono text-[13px] leading-[1.6] text-primary">
+						<code className="font-mono text-[13px] leading-[1.6] text-brand">
 							{block.code}
 						</code>
 					</pre>

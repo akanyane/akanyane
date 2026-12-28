@@ -1,13 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { guides } from "@/lib/content";
+import { usePageTitle } from "@/lib/page-title";
 
 export const Route = createFileRoute("/guides/")({ component: Guides });
 
 function Guides() {
+	usePageTitle("Guides");
+
 	return (
 		<div>
-			<div className="mb-[14px] font-mono text-[13px] text-primary">
+			<div className="mb-[14px] font-mono text-[13px] text-brand">
 				$ less guides/
 			</div>
 			<h1 className="mb-11 font-mono text-[32px] font-bold text-foreground">
@@ -22,7 +25,7 @@ function Guides() {
 						className="rounded-[12px] border border-border bg-card p-[30px] transition-colors hover:border-primary"
 					>
 						<div className="mb-[14px] flex gap-[10px]">
-							<span className="rounded-[5px] border border-primary px-[9px] py-[3px] font-mono text-[11px] text-primary uppercase">
+							<span className="rounded-[5px] border border-primary px-[9px] py-[3px] font-mono text-[11px] text-brand uppercase">
 								{guide.difficulty}
 							</span>
 							<span className="font-mono text-[11px] text-muted-foreground">

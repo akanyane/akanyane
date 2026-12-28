@@ -3,47 +3,155 @@ export interface Project {
 	status: "active" | "archived";
 	description: string;
 	tags: string[];
-	href?: string;
+	/** Repository creation date, used to pick the latest projects. */
+	createdAt: string;
+	href: string;
 	homepage?: string;
 }
 
 export const projects: Project[] = [
 	{
-		name: "dotfiles",
-		status: "active",
-		description:
-			"My personal shell, editor, and terminal configuration — reproducible across machines.",
-		tags: ["Shell", "Neovim", "tmux"],
-	},
-	{
 		name: "One Piece API",
 		status: "active",
+		createdAt: "2023-07-06",
 		description:
-			"A REST API for the One Piece anime and manga — characters and images with canonical data pulled straight from the series.",
+			"A free REST API for the One Piece manga and anime: characters, devil fruits, ships, chapters, episodes, and more. No API key.",
 		tags: ["TypeScript", "REST API", "One Piece"],
 		href: "https://github.com/akanyane/one-piece-api",
 		homepage: "https://onepieceapi.com",
 	},
 	{
-		name: "reflow",
+		name: "hanji",
 		status: "active",
+		createdAt: "2021-02-15",
 		description:
-			"A small CLI that reformats messy terminal/log output into clean, aligned tables.",
-		tags: ["Go", "CLI"],
+			"A free, offline-first platform to learn Korean, from Hangul to TOPIK II. Runs in the browser, no account needed.",
+		tags: ["TypeScript", "Korean", "Offline-first"],
+		href: "https://github.com/akanyane/hanji",
+		homepage: "https://hanji.akanyane.dev",
 	},
 	{
-		name: "night-owl-api",
-		status: "archived",
+		name: "sumi",
+		status: "active",
+		createdAt: "2021-06-02",
 		description:
-			"A tiny self-hosted API for tracking sleep and coding hours side by side.",
-		tags: ["Node", "SQLite"],
+			"A kanji dictionary and study platform with animated stroke order, spaced repetition, and handwriting practice.",
+		tags: ["TypeScript", "Japanese"],
+		href: "https://github.com/akanyane/sumi",
+		homepage: "https://sumi.akanyane.dev",
+	},
+	{
+		name: "terminaut",
+		status: "active",
+		createdAt: "2026-12-21",
+		description:
+			"Learn Linux in a real Debian terminal that runs entirely in your browser. No server, no Docker.",
+		tags: ["TypeScript", "WebAssembly", "Linux"],
+		href: "https://github.com/akanyane/terminaut",
+	},
+	{
+		name: "bifrost",
+		status: "active",
+		createdAt: "2026-11-12",
+		description:
+			"A CLI and local MCP server to operate an Ubuntu server over SSH through typed, scoped operations. No raw shell for AI agents.",
+		tags: ["TypeScript", "CLI", "MCP"],
+		href: "https://github.com/akanyane/bifrost",
+	},
+	{
+		name: "votely",
+		status: "active",
+		createdAt: "2026-09-25",
+		description:
+			"An archive of Brazil's 2026 election results, with votes broken down by city and polling section from official TSE data.",
+		tags: ["TypeScript", "Open data"],
+		href: "https://github.com/akanyane/votely",
+		homepage: "https://votely.akanyane.dev",
+	},
+	{
+		name: "darwins-dino",
+		status: "active",
+		createdAt: "2026-12-26",
+		description:
+			"Dinosaurs learn to play the dinosaur game through neuroevolution, live in the browser. Neural net and genetic algorithm written from scratch.",
+		tags: ["TypeScript", "Neuroevolution", "Game"],
+		href: "https://github.com/akanyane/darwins-dino",
+		homepage: "https://akanyane.github.io/darwins-dino/",
+	},
+	{
+		name: "dead-pixel",
+		status: "active",
+		createdAt: "2026-11-07",
+		description:
+			"A top-down 2D tech-horror mystery shooter for the browser. 5 levels, 5 bosses, and an endless mode.",
+		tags: ["TypeScript", "WebGL", "Game"],
+		href: "https://github.com/akanyane/dead-pixel",
+		homepage: "https://akanyane.github.io/dead-pixel/",
+	},
+	{
+		name: "bit-by-bit",
+		status: "active",
+		createdAt: "2026-10-31",
+		description:
+			"An incremental browser game about the history of computing, from a single bit to past the last byte.",
+		tags: ["JavaScript", "Game"],
+		href: "https://github.com/akanyane/bit-by-bit",
+		homepage: "https://akanyane.github.io/bit-by-bit/",
+	},
+	{
+		name: "cambio",
+		status: "active",
+		createdAt: "2026-11-19",
+		description:
+			"An editorial-style currency dashboard: the world's currencies, seen from where you stand.",
+		tags: ["Astro", "Preact", "TypeScript"],
+		href: "https://github.com/akanyane/cambio",
+		homepage: "https://cambio.akanyane.dev",
+	},
+	{
+		name: "netmeter",
+		status: "active",
+		createdAt: "2026-10-16",
+		description:
+			"A command-line tool that measures latency, download, and upload speed against Cloudflare's test endpoints.",
+		tags: ["C", "libcurl", "CLI"],
+		href: "https://github.com/akanyane/netmeter",
+	},
+	{
+		name: "rust-store-api",
+		status: "active",
+		createdAt: "2026-10-09",
+		description:
+			"A small online-store API with transactional checkout and an embedded SurrealDB, so there's no external database to run.",
+		tags: ["Rust", "SurrealDB", "REST API"],
+		href: "https://github.com/akanyane/rust-store-api",
+	},
+	{
+		name: "bloodline",
+		status: "active",
+		createdAt: "2026-12-25",
+		description:
+			"A live web chat with rooms, friends, and accounts, written in Blood using only the language's own packages.",
+		tags: ["Blood", "SQLite"],
+		href: "https://github.com/akanyane/bloodline",
+	},
+	{
+		name: "poster-studio",
+		status: "active",
+		createdAt: "2025-03-19",
+		description:
+			"A music festival poster generator: pick a template, drag and drop the lineup, export as PNG, JPG, or PDF.",
+		tags: ["React", "Vite"],
+		href: "https://github.com/akanyane/poster-studio",
+		homepage: "https://poster-studio.akanyane.dev",
 	},
 	{
 		name: "akanyane.dev",
 		status: "active",
+		createdAt: "2024-02-24",
 		description:
-			"This site — a single hand-built page listing everything else I make.",
-		tags: ["HTML", "Design"],
+			"This site: a client-only React app listing everything else I make.",
+		tags: ["React", "TanStack Router", "Tailwind"],
 		href: "https://github.com/akanyane/akanyane",
 		homepage: "https://akanyane.dev",
 	},
@@ -175,9 +283,11 @@ export interface Post {
 	readTime: string;
 	excerpt: string;
 	tags: string[];
+	/** Drafts have no body yet and stay off the site. */
+	draft?: boolean;
 }
 
-export const posts: Post[] = [
+const allPosts: Post[] = [
 	{
 		title: "The tools I actually use daily (2026 edition)",
 		date: "Jul 14, 2026",
@@ -185,6 +295,7 @@ export const posts: Post[] = [
 		excerpt:
 			"An honest, unsponsored list of what's actually in my toolbox this year — and what I dropped.",
 		tags: ["#tools", "#workflow"],
+		draft: true,
 	},
 	{
 		title: "Notes on self-hosting: two years in",
@@ -193,6 +304,7 @@ export const posts: Post[] = [
 		excerpt:
 			"What broke, what I'd redo, and why I still run my own mail and metrics stack.",
 		tags: ["#self-hosting", "#infra"],
+		draft: true,
 	},
 	{
 		title: "Terminal workflow: from bash to zsh to fish and back",
@@ -200,6 +312,7 @@ export const posts: Post[] = [
 		readTime: "3 min",
 		excerpt: "A short history of shell-hopping, and why I settled where I did.",
 		tags: ["#shell"],
+		draft: true,
 	},
 	{
 		title: "Why I moved my blog to a single HTML file",
@@ -208,8 +321,11 @@ export const posts: Post[] = [
 		excerpt:
 			"No build step, no dependencies, no breakage. Just one file I understand completely.",
 		tags: ["#meta"],
+		draft: true,
 	},
 ];
+
+export const posts = allPosts.filter((post) => !post.draft);
 
 export interface CheatsheetEntry {
 	command: string;
@@ -383,7 +499,7 @@ export interface Guide {
 	content?: GuideBlock[];
 }
 
-export const guides: Guide[] = [
+const allGuides: Guide[] = [
 	{
 		slug: "nix-dev-environment",
 		title: "Setting up a reproducible dev environment with Nix",
@@ -630,30 +746,9 @@ export const guides: Guide[] = [
 	},
 ];
 
-export interface LatestItem {
-	type: "POST" | "GUIDE" | "PROJECT";
-	title: string;
-	date: string;
-	href: "/posts" | "/guides" | "/projects";
-}
+/** Guides without content are drafts and stay off the site. */
+export const guides = allGuides.filter((guide) => guide.content);
 
-export const latestItems: LatestItem[] = [
-	{
-		type: "POST",
-		title: "The tools I actually use daily (2026 edition)",
-		date: "Jul 14",
-		href: "/posts",
-	},
-	{
-		type: "GUIDE",
-		title: "A pragmatic guide to writing Dockerfiles",
-		date: "Jul 02",
-		href: "/guides",
-	},
-	{
-		type: "PROJECT",
-		title: "reflow — a CLI that reformats terminal output into tables",
-		date: "Jun 21",
-		href: "/projects",
-	},
-];
+export const latestProjects = [...projects]
+	.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+	.slice(0, 4);

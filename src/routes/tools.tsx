@@ -2,13 +2,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import type { Tool } from "@/lib/content";
 import { toolGroups } from "@/lib/content";
+import { usePageTitle } from "@/lib/page-title";
 
 export const Route = createFileRoute("/tools")({ component: Tools });
 
 function Tools() {
+	usePageTitle("Dev Tools");
+
 	return (
 		<div>
-			<div className="mb-[14px] font-mono text-[13px] text-primary">
+			<div className="mb-[14px] font-mono text-[13px] text-brand">
 				$ which -a
 			</div>
 			<h1 className="mb-11 font-mono text-[32px] font-bold text-foreground">
@@ -56,7 +59,7 @@ function ToolName({ tool }: { tool: Tool }) {
 			href={tool.href}
 			target="_blank"
 			rel="noopener noreferrer"
-			className="group inline-flex w-fit items-center gap-1 font-mono text-[15px] font-semibold text-foreground transition-colors hover:text-primary"
+			className="group inline-flex w-fit items-center gap-1 font-mono text-[15px] font-semibold text-foreground transition-colors hover:text-brand"
 		>
 			{tool.name}
 			<ArrowUpRight
