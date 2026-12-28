@@ -38,6 +38,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
+    "@mdx-js/rollup": "^3.1.1",
     "@tailwindcss/typography": "^0.5.20",
     "@tanstack/devtools-vite": "^0.8.8",
     "@tanstack/router-cli": "^1.168.2",
@@ -48,6 +49,8 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "jsdom": "^31.3.0",
+    "remark-frontmatter": "^5.0.0",
+    "remark-mdx-frontmatter": "^6.0.0",
     "shadcn": "^4.24.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.4",

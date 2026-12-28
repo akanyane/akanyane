@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { latestProjects, posts, projects } from "@/lib/content";
+import type { LatestItem } from "@/lib/articles";
+import { latestItems, posts } from "@/lib/articles";
+import { projects } from "@/lib/content";
+import { formatDate } from "@/lib/format-date";
 import { usePageTitle } from "@/lib/page-title";
-import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -47,12 +49,6 @@ function cardNumber(index: number) {
 	return String(index + 1).padStart(2, "0");
 }
 
-const dateFormat = new Intl.DateTimeFormat("en", {
-	month: "short",
-	day: "2-digit",
-	timeZone: "UTC",
-});
-
 function Home() {
 	usePageTitle();
 
@@ -89,10 +85,7 @@ function Home() {
 				))}
 				<Link
 					to="/about"
-					className={cn(
-						"rounded-[12px] border border-primary bg-primary p-[26px]",
-						dashboardCards.length === 4 && "sm:col-span-2",
-					)}
+					className={`rounded-[12px] border border-primary bg-primary p-[26px] ${dashboardCards.length === 4 ? "sm:col-span-2" : ""}`}
 				>
 					<div className="mb-[14px] font-mono text-xs text-white/75">
 						{cardNumber(dashboardCards.length)} · about
@@ -110,28 +103,53 @@ function Home() {
 				$ latest
 			</div>
 			<div className="flex flex-col border-t border-border">
-				{latestProjects.map((project) => (
-					<a
-						key={project.name}
-						href={project.homepage ?? project.href}
-						target="_blank"
-						rel="noopener noreferrer"
-						className="group flex items-baseline justify-between gap-6 border-b border-border py-[22px]"
-					>
-						<div>
-							<span className="mr-3 font-mono text-[11px] text-brand">
-								PROJECT
-							</span>
-							<span className="text-[15px] text-foreground transition-colors group-hover:text-brand">
-								{project.name}
-							</span>
-						</div>
-						<span className="whitespace-nowrap font-mono text-xs text-muted-foreground">
-							{dateFormat.format(new Date(project.createdAt))}
-						</span>
-					</a>
+				{latestItems.map((item) => (
+					<LatestRow key={item.title} item={item} />
 				))}
 			</div>
 		</div>
+	);
+}
+
+function LatestRow({ item }: { item: LatestItem }) {
+	const className =
+		"group flex items-baseline justify-between gap-6 border-b border-border py-[22px]";
+	const content = (
+		<>
+			<div>
+				<span className="mr-3 font-mono text-[11px] text-brand">
+					{item.type}
+				</span>
+				<span className="text-[15px] text-foreground transition-colors group-hover:text-brand">
+					{item.title}
+				</span>
+			</div>
+			<span className="whitespace-nowrap font-mono text-xs text-muted-foreground">
+				{formatDate(item.date)}
+			</span>
+		</>
+	);
+
+	if (item.type === "POST") {
+		return (
+			<Link
+				to="/posts/$slug"
+				params={{ slug: item.slug }}
+				className={className}
+			>
+				{content}
+			</Link>
+		);
+	}
+
+	return (
+		<a
+			href={item.href}
+			target="_blank"
+			rel="noopener noreferrer"
+			className={className}
+		>
+			{content}
+		</a>
 	);
 }
