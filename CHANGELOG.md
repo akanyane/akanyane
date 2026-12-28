@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/akanyane/akanyane/compare/akanyane-v0.7.1...akanyane-v0.8.0) (2026-12-28)
+
+
+### Features
+
+* show real projects, enlarge favicon and hide empty content ([#17](https://github.com/akanyane/akanyane/issues/17)) ([c2c38e1](https://github.com/akanyane/akanyane/commit/c2c38e1e9be49c7a0d05bc000e4c1cc5cf25f050))
+
 ## [0.7.1](https://github.com/akanyane/akanyane/compare/akanyane-v0.7.0...akanyane-v0.7.1) (2026-11-13)
 
 
